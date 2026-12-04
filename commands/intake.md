@@ -34,6 +34,8 @@ For the open questions still unanswered, write at most 7 questions for the clien
 6. What have you tested or measured yourselves? Is there a photo, screenshot, or data we can use?
 7. Which claims need a qualified reviewer, and who is that person? (YMYL topics only)
 
+**One batch, once, upfront.** This is the only time the pipeline asks: every question goes in this one batch, before anything is outlined, directed to the client or to whoever handed the article to NEXUS when the client is not reachable. No later stage interrupts the requester again — a gap found after this is recorded for the next revision, never asked mid-run. The point of the human's answers is exactly this: they are what makes the article original and worth its E-E-A-T. Keep the batch short (the 7-question cap) so it never becomes a burden on the person who handed the work over.
+
 **Interactive run:** ask the questions in one message and wait. Record each answer verbatim with the date and who answered.
 **Queue run** (nobody to ask): follow `queue.md` (the `Bahan wajib` rule).
 

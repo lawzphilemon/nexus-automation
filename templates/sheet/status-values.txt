@@ -1,6 +1,7 @@
 draft
 ready
 running
+bahan
 outline-review
 outline-revisi
 outline-approved

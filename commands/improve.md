@@ -33,11 +33,11 @@ allowed-tools: Read, Write
 **D. E-E-A-T optimization**
 - Experience: what first-hand or case-based content is missing?
 - Expertise: what depth or technical accuracy gap exists?
-- Authoritativeness: what citations, credentials, or named sources are absent?
+- Authoritativeness: what can only this brand say here (its practice, numbers, cases, stance), and which hard facts (numbers, regulations, standards, health or financial claims) need a primary source? Authority comes from showing the brand knows the work, not from citing more pages: Google's rater guidelines rate paraphrased pages Lowest "even if the page assigns credit for the content to another source" (section 4.6.6).
 - Trustworthiness: what dates, disclaimers, or verifiable data are missing?
 
 3. Save the complete stage output to `<project>/02-improve.md` (overwrite if it exists), then deliver it in chat.
-4. End: "Run /geo to continue with NEX-G."
+4. End: "Run /intake to continue with NEX-E."
 
 ## Rules
 Every point must reference a specific finding from NEX-R. No generic advice — if a point could apply to any article regardless of the SERP data, rewrite it to be specific or drop it.

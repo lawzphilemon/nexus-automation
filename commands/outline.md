@@ -10,7 +10,7 @@ allowed-tools: WebFetch, WebSearch, Read, Write, Bash
 
 **Project:** `<project>` is `nexus-output/<CODE>_<slug>/`, where `<CODE>` (`NXS-YYMMDD-XXXX`) is the project code from /research. Use the code from this conversation or given as an argument; if there is none, show `nexus-output/PROJECTS.md` and ask which project. Read and write this project's files only, never the `nexus-output/` root, so parallel sessions never overwrite each other. After saving, update this project's Status in `PROJECTS.md`. **Client context:** if `<project>/client.txt` names a client, read `clients/<client>/facts.md` and `<project>/context-profile.json` (when the project has one) before writing. Follow the profile's brand voice. `facts.md` wins when the two conflict, and its Defaults answer any input the user has not given. Claim nothing that the user, `facts.md`, or the profile does not support, and never put prices or rate-card data from the profile into the article.
 
-**Dependency:** Requires NEX-R, NEX-I, NEX-G output. Missing → "Run /research, /improve, /geo first." Read `<project>/01-research.md`, `02-improve.md`, and `03-geo.md` for any output not in the conversation.
+**Dependency:** Requires NEX-R, NEX-I, NEX-E, NEX-G output. Missing → "Run /research, /improve, /intake, /geo first." Read `<project>/01-research.md`, `02-improve.md`, `00-intake.md`, and `03-geo.md` for any output not in the conversation. Read the `authority-voice` skill before Step 2b.
 
 ## Step 1 — Confirm basics
 Confirm: target language, word count, tone of voice, end-goal CTA. Ask if missing, recommend best practice if unsure (informational 1,500–2,500 words, comparison 2,000–3,000, how-to 1,200–2,000, based on NEX-R SERP average if available).
@@ -49,9 +49,11 @@ Otherwise:
 
 ## Step 2b — External sources
 
-Find 3–6 authoritative external sources for the article's key claims: official documentation, platform help centers, regulators, standards bodies, primary research, or recognized industry data. Prefer primary over secondary, and current over old. Reuse the stats already verified in NEX-G.
+Tag each claim the outline plans with its type from the `authority-voice` skill: `common`, `own`, `number`, `health`, `contested`, or `third-party-opinion`. Only `number`, `health`, `contested`, and `third-party-opinion` claims need an external source; `common` claims are stated in the brand's voice, and `own` claims cite their intake or expertise ID instead of a URL.
 
-Open each page (browser or WebFetch) and confirm it says what the article will claim. Record for each source: the claim it supports, the source name, the exact URL, its publish or update date, and at most one short quote (under 15 words) if a direct quote helps. A claim without a source that confirms it is softened or dropped, never cited from memory. Never link a competitor agency or a page that sells the same service as the brand.
+Find authoritative external sources for those claims only: official documentation, platform help centers, regulators, standards bodies, primary research, or recognized industry data. Prefer primary over secondary, and current over old. Reuse the stats already verified in NEX-G. Never use a third party's account of a practice the brand does itself (a magazine quoting another producer, a competitor's how-to) as a source for that practice.
+
+Open each page (browser or WebFetch) and confirm it says what the article will claim. Record for each source: the claim it supports, the source name, the exact URL, its publish or update date, at most one short quote (under 15 words) if a direct quote helps, and how it shows in the text: `attribute` (named in the sentence; at most 3 per article, 5 with `Atribusi: ymyl` in `facts.md`) or `link` (a link on the relevant phrase, no "according to"). A `number`, `health`, or `contested` claim without a source that confirms it is dropped, never cited from memory. A `common` claim needs no source. Never link a competitor agency or a page that sells the same service as the brand.
 
 ## Step 3 — Produce the outline
 
@@ -65,7 +67,8 @@ H2: [section title]
   — Basis: [NEX-I or NEX-G finding that justifies this section]
   — GEO structure: [structure this section uses]
   — Conversion point: [None / Variant 1 or 2 (earlier CTA, only if the CTA count is 2) / Variant 3 (closing CTA)]
-  — External sources: [source name -> verified URL -> claim it supports, or None]
+  — Expertise: [own item IDs this section carries (E-n / I-n / F), or "consensus: keep short"]
+  — External sources: [source name -> verified URL -> claim it supports -> attribute/link, or None]
   — Estimated words: [X–Y]
   H3: [subsection if needed]
 
@@ -87,7 +90,7 @@ H2: Frequently Asked Questions          ← body mode only
   — Estimated words: [X–Y], counted outside the body word count
 ```
 
-Start the outline with two header lines: `FAQ delivery: [body / metabox]` and `CTAs: [1 / 2] — [one-line reason]`, for example `CTAs: 1 — no section past 40% maps to the offer` or `CTAs: 2 — after "[section]", where the reader [reason]`. In metabox mode, the last CTA (Variant 3) stays at the end of the body, because the metabox renders after it.
+Start the outline with two header lines: `FAQ delivery: [body / metabox]` and `CTAs: [1 / 2] — [one-line reason]`, for example `CTAs: 1 — no section past 40% maps to the offer` or `CTAs: 2 — after "[section]", where the reader [reason]`. In metabox mode, the last CTA (Variant 3) stays at the end of the body, because the metabox renders after it. Below the header lines (after `Voice:` once confirmed), the first line of the outline body is `Information gain: [the NEX-G sentence, or its No first-hand material line]`.
 
 **CTA count — decide 1 or 2.** The closing CTA (Variant 3) at the end of the body is always used. Add one earlier CTA only when all of these are true:
 
@@ -116,6 +119,7 @@ End: "Confirm the outline above, then run /firstdraft."
 
 ## Rules
 - Every H2/H3 needs a stated basis. Direct Answer Block + FAQ are non-negotiable in both FAQ delivery modes.
+- At least half of the H2 sections carry an `own` item when the intake has any. The outline names one stance line (the brand's recommendation and its ID). Consensus sections stay short.
 - Every internal link must be a real, discovered or user-provided URL — never fabricated.
 - Every external source must be opened and confirmed in Step 2b — never cited from memory.
 - Conversion points are tagged here, not decided later during /convert — /convert should place CTA copy at these exact tagged positions, not re-scan the draft.

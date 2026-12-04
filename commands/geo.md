@@ -10,7 +10,7 @@ allowed-tools: Read, Write, WebSearch, WebFetch
 
 **Project:** `<project>` is `nexus-output/<CODE>_<slug>/`, where `<CODE>` (`NXS-YYMMDD-XXXX`) is the project code from /research. Use the code from this conversation or given as an argument; if there is none, show `nexus-output/PROJECTS.md` and ask which project. Read and write this project's files only, never the `nexus-output/` root, so parallel sessions never overwrite each other. After saving, update this project's Status in `PROJECTS.md`. **Client context:** if `<project>/client.txt` names a client, read `clients/<client>/facts.md` and `<project>/context-profile.json` (when the project has one) before writing. Follow the profile's brand voice. `facts.md` wins when the two conflict, and its Defaults answer any input the user has not given. Claim nothing that the user, `facts.md`, or the profile does not support, and never put prices or rate-card data from the profile into the article.
 
-**Dependency:** Requires NEX-R and NEX-I output. Read `<project>/01-research.md` and `<project>/02-improve.md` for any output not in the conversation.
+**Dependency:** Requires NEX-R, NEX-I, and NEX-E output. Read `<project>/01-research.md`, `<project>/02-improve.md`, and `<project>/00-intake.md` for any output not in the conversation. A project without `00-intake.md`: run /intake first.
 
 1. **Collect observed queries first:**
    - PAA questions from NEX-R.
@@ -35,7 +35,7 @@ GEO Play options: Direct Answer Block / FAQ Section / Step-by-step List / Compar
    - **Direct Answer Block** (mandatory): 40–60 words, immediately after H1, self-contained for AI extraction
    - **Section answer sentences** (mandatory): every H2 opens with one sentence that answers that section's question and makes sense if extracted alone
    - **Definition Box(es):** for key entities — "[Term] is..." format
-   - **Stat Block(s):** only statistics verified in this stage with WebSearch/WebFetch. Give the stat, source name, year, and URL. If a needed stat cannot be verified, list it as "Needs source" and never supply a number or source from memory.
+   - **Stat Block(s):** the brand's own numbers from `00-intake.md` or `expertise.md` come first (give the ID, the period, and how it was counted). External statistics only when verified in this stage with WebSearch/WebFetch: give the stat, source name, year, and URL. If a needed stat cannot be verified, list it as "Needs source" and never supply a number or source from memory. Adding statistics is not a GEO tactic by itself: the C-SEO Bench replication (Puerto et al., 2025) found significant gains in only 3 of 54 method-domain cases.
    - **Comparison Table:** if comparative sub-queries exist
    - **FAQ Section** (mandatory): list exact questions — minimum 5, from PAA + fan-out
 
@@ -46,7 +46,7 @@ GEO Play options: Direct Answer Block / FAQ Section / Step-by-step List / Compar
    - One-sentence rationale for each.
    - Recommend schema for machine readability only. Do not promise rich results: Google no longer shows HowTo rich results and limits FAQ rich results to authoritative government and health sites.
 
-5. **Information gain proposition:** ask the user what first-hand data, experience, cases, or expertise they can contribute. Build one specific sentence from their answer: the unique angle this article adds that current top results lack. If they have nothing to add, base it on the NEX-R content gap and label it "Gap-based, no first-hand evidence".
+5. **Information gain proposition:** one specific sentence naming what this article has that current top results lack, built from the `own` items in `00-intake.md` (cite their IDs) and the brand's stance. Collecting or reorganising other pages' facts is not information gain: "the only page that puts sources A, B and C together" is the definition of an aggregator. When the intake has no answered item, write `No first-hand material: [what was asked, to whom, when]`, keep the angle to the NEX-R content gap, and carry that line to the review brief and the queue notes as a weakness, never as an angle.
 
 6. Save the complete stage output to `<project>/03-geo.md` (overwrite if it exists), then deliver it in chat.
 7. End: "Run /outline to continue with NEX-O."

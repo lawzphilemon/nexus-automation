@@ -27,12 +27,21 @@ allowed-tools: Read, Write
   - `body`: write the FAQ as an H2 section in the article.
   - `metabox`: the body has no FAQ section. After the article, add a separate `# FAQ metabox (paste per field)` block. Write each pair as a numbered item with the question in bold on its own line, a blank line, and the answer indented three spaces as its own paragraph (format in /finaldraft step 6), so the Doc shows the question and the answer on separate lines. The bold is only for review; the publisher pastes the question text and the answer into their own fields as plain text. Answers are plain text only (no links, bold, or lists), 40–60 words, and the first sentence answers the question directly
 - Section answer sentences: every H2 opens with one sentence that answers the section and makes sense if extracted alone
-- External sources: link each source from the outline where its claim appears, as a markdown link with descriptive anchor text (the source or page name), never a bare URL. Use only the recorded quote, if any
-- Stat Blocks: cite inline — "According to [Source], [year], [stat]" — using only stats verified in NEX-G. Leave out any stat marked "Needs source"; never fill it from memory
+- External sources: link each source from the outline where its claim appears, as a markdown link on the relevant phrase with descriptive anchor text, never a bare URL. Sources marked `link` get no "according to" or "X states" in front; sources marked `attribute` are named once in the sentence. Use only the recorded quote, if any
+- Stat Blocks: the brand's own numbers in first person ("Dari [period] kami mencatat..."); an external stat names its source and year once, using only stats verified in NEX-G, and counts toward the attribution limit. Leave out any stat marked "Needs source"; never fill it from memory
 
 **Voice** (from the outline's `Voice:` line; `brand` if absent and the article is for the brand's own site)
-- `brand`: the brand speaks as "we"/"kami" and addresses the reader directly. Name the brand only where it helps as an entity signal (first self-reference such as "We at [Brand]…" / "Kami di [Brand]…", case studies, CTA). Never describe the brand from outside: no "[Brand]'s service page lists…", "[Brand] runs…", "according to [Brand]…". Brand claims still need the same evidence.
+- `brand`: the brand speaks as "we"/"kami" and addresses the reader directly. Name the brand only where it helps as an entity signal (first self-reference such as "We at [Brand]…" / "Kami di [Brand]…", case studies, CTA). Never describe the brand from outside: no "[Brand]'s service page lists…", "[Brand] runs…", "according to [Brand]…". The brand's own practice, numbers, cases, and stance come from the outline's `own` items (intake and expertise IDs) and are written in first person with no external source. A first-person claim without an ID in the outline is not written.
 - `third-party`: name the brand in the third person and keep any disclosure from the outline.
+
+**Authority rules** (the `authority-voice` skill; read it before writing)
+- The brand explains; sources prove. Common knowledge is stated plainly in the brand's voice, with no "according to".
+- At most 3 named in-sentence attributions per article (5 with `Atribusi: ymyl` in `facts.md`), only for specific numbers, study findings, regulations and standards, health or financial claims, and contested claims. Every other source is a link on the relevant phrase.
+- Cover the consensus briefly; spend the words on the `own` items. Write the stance line from the outline as a clear recommendation.
+- Never write research-process notes ("sources differ", "the sources we read", "berbeda-beda antar sumber", "sumber yang kami baca", "kami belum menemukan data"). Where sources differ, take the brand's position or give a range without discussing the sources.
+- Never borrow a third party's experience for a question the brand can answer, and never send the reader to "ask your seller" when the brand is the seller.
+- Never invent experience. No intake or expertise ID means no first-person claim on that point.
+- Safety limits (pregnancy, children, weak immunity, allergies, medication, "not a substitute for professional advice") go in one firm section where they apply, not in every paragraph.
 
 **Human writing rules (apply before finalizing draft)**
 - No transition fillers: delete Furthermore, Moreover, In addition, It is worth noting, In conclusion

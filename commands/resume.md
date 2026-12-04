@@ -26,7 +26,7 @@ Read the project's files and report:
 ```text
 Project <CODE> · <slug> · <keyword> · <market>
 | Stage | File | Status |
-| research / improve / geo / outline / firstdraft / finaldraft / antislop / critique / convert | 01-research.md … latest.md, 06a-antislop.md, 06-critique.md | done · confirmed · not started |
+| research / improve / intake / geo / outline / firstdraft / finaldraft / antislop / authority / critique / convert | 01-research.md … latest.md, 00-intake.md, 06a-antislop.md, 06b-authority.md, 06-critique.md | done · confirmed · waiting for client · not started |
 ```
 
 The outline counts as confirmed only when its first line is `Status: confirmed`. `/convert` is done when `latest.md` contains CTA blocks.

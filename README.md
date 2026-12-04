@@ -57,7 +57,7 @@ content-workspace/
 ## Pipeline
 
 ```text
-/research → /improve → /geo → /outline → /firstdraft → /finaldraft → /constructive-self-criticize → /convert → /export-gdoc
+/research → /improve → /intake → /geo → /outline → /firstdraft → /finaldraft → /constructive-self-criticize → /convert → /export-gdoc
 ```
 
 `/humanize` also works standalone.
@@ -83,6 +83,10 @@ Captures the live Google results page in a browser (Claude in Chrome or the buil
 ### `/improve` — NEX-I
 
 Identifies search intent, semantic gaps, SQEG/SQRG requirements, and E-E-A-T improvements grounded in NEX-R findings.
+
+### `/intake` — NEX-E
+
+Collects what the brand itself knows about the topic before the outline: what every top result already says (kept short), the questions only someone doing the work can answer, the answers already in `clients/<client>/expertise.md` or `facts.md`, and at most 7 short questions for the client for the rest. Answers are saved to `00-intake.md` with IDs, and lasting ones go to `expertise.md`. Later stages write these in the brand's own voice; `scripts/authority-check.py` and the `authority-voice` skill keep the article from turning into a list of what other sites say. In the queue, a row with nothing from the client stops at `bahan` with the questions in the notes, unless the client's `facts.md` says `Bahan wajib: tidak`.
 
 ### `/geo` — NEX-G
 

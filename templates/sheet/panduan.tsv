@@ -10,7 +10,7 @@ Domain situs	Ya, kecuali ada di Defaults klien	Situs brand, untuk link internal,
 Voice	Tidak	brand atau third-party. Kosong = Defaults klien, lalu brand.
 FAQ	Tidak	body atau metabox. Kosong = Defaults klien, lalu body.
 Jumlah kata	Tidak	Kosong = rekomendasi dari rata-rata SERP.
-Bahan first-hand	Tidak	Kasus, data, atau pengalaman yang boleh dipakai. Kosong = sudut artikel dari celah konten SERP saja.
+Bahan first-hand	Tidak, tapi menentukan mutu	Praktik, takaran, angka sendiri, kasus, kesalahan yang sering dilakukan pelanggan, dan rekomendasi brand untuk artikel ini. Juga tempat menjawab pertanyaan yang ditulis di Catatan Claude saat status bahan. Kosong dan bank pengalaman klien juga kosong = baris berhenti di status bahan (kecuali facts.md menulis Bahan wajib: tidak).
 Link internal	Tidak	URL yang wajib dipakai. Kosong = halaman yang disebut di Notes, lalu links.md klien dan sitemap situs. Semua link dicek dulu.
 Tujuan CTA	Tidak	Saran kontak CTA: nomor telepon/WhatsApp, email, atau alamat. Tidak ada kontak default: di awal run queue bertanya di chat saluran mana (telepon, email, alamat, atau semua) dan detailnya. Isi kolom ini dan daftar Kontak untuk CTA di facts.md hanya muncul sebagai pilihan.
 Label tombol	Tidak	Saran teks tombol CTA, dikonfirmasi di pertanyaan kontak.
@@ -25,6 +25,7 @@ Status	Siapa yang mengisi	Artinya
 (kosong) atau draft	Anda	Belum siap, dilewati.
 ready	Anda	Siap diproses. Berjalan otomatis: cek kanibalisasi, research, outline, draf, final draft, CTA, sampai Doc artikel. Tidak berhenti di outline.
 running	Claude	Sedang diproses. Jangan diubah.
+bahan	Claude	Butuh jawaban klien. Pertanyaannya ada di Catatan Claude. Isi jawabannya di kolom Bahan first-hand, lalu set ready.
 outline-review	Claude	(Lama, tidak dipakai lagi untuk baris baru.) Doc outline siap. Beri komentar di Doc.
 outline-revisi	Anda	Komentar di Doc outline sudah ditulis, minta revisi.
 outline-approved	Anda	Outline disetujui, lanjut ke draf penuh.

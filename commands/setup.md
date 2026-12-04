@@ -37,9 +37,9 @@ Report one table: item, required or optional, found or missing, and how to fix i
 
 Client name: the argument, else ask for a short kebab-case name (for example `acme`). If `clients/<name>/` already exists, list the template files it lacks and add only those.
 
-Copy `${CLAUDE_PLUGIN_ROOT}/templates/client/` to `clients/<name>/` (`facts.md`, `links.md`, `context-profiles/README.md`, `conversion.example.md`) and fill `{{CLIENT_NAME}}` and `{{DATE}}`.
+Copy `${CLAUDE_PLUGIN_ROOT}/templates/client/` to `clients/<name>/` (`facts.md`, `expertise.md`, `links.md`, `context-profiles/README.md`, `conversion.example.md`) and fill `{{CLIENT_NAME}}` and `{{DATE}}`.
 
-Ask in one message for what only the user knows (each may be skipped): the website domain; the article languages; the contacts the brand may offer in CTAs (for each: a name, a phone number and whether it is for WhatsApp or calls, an email, an address), saved in `facts.md` under **Kontak untuk CTA** as choices only, never as a default; the CTA button label per language; the author's name, role, and public profile URL; the blog category slug; what the brand must never claim; and the case studies the client allows, with what may be named.
+Ask in one message for what only the user knows (each may be skipped): the website domain; the article languages; the contacts the brand may offer in CTAs (for each: a name, a phone number and whether it is for WhatsApp or calls, an email, an address), saved in `facts.md` under **Kontak untuk CTA** as choices only, never as a default; the CTA button label per language; the author's name, role, and public profile URL; the blog category slug; what the brand must never claim; the case studies the client allows, with what may be named; and, for `expertise.md`, the brand's own practice, the mistakes customers make most often, the questions customers ask most, and what the brand recommends over the alternatives (each answer becomes an `E-<n>` line with the date and who said it). Set `Atribusi: ymyl` for health, finance, insurance, or legal clients.
 
 Suggest the client's initials from its brand name (2 to 4 capital letters, for example `ACM` for Acme) and save the confirmed value as `Inisial brand`; every Doc name starts with it.
 

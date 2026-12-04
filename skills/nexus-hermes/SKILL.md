@@ -2,7 +2,7 @@
 name: nexus-hermes
 description: >
   Hermes Agent only (Claude Code: ignore this skill and use the /nexus-automation commands). Runs the
-  NEXUS Automation article pipeline in Hermes: setup, research, improve, geo, outline, firstdraft,
+  NEXUS Automation article pipeline in Hermes: setup, research, improve, intake, geo, outline, firstdraft,
   finaldraft, humanize, convert, export-gdoc, constructive-self-criticize, resume, and the Google Sheet
   queue with one review gate (the finished article) and WordPress drafts after approval. Use when the user asks to run NEXUS, the NEXUS
   queue, or any NEXUS stage (for example "/nexus queue" or "nexus research <keyword>").
@@ -23,7 +23,7 @@ This skill is a router. The pipeline lives in this plugin's command files, writt
 
 - "/nexus <command> [args]", "nexus <command> …", or a NEXUS stage named in words → read `<plugin root>/commands/<command>.md` in full, then follow it with `[args]` as its arguments. No command given → list the files in `<plugin root>/commands/` and ask which one.
 - Inside a command file, `/nexus-automation:<x>`, `/<x>` (a stage such as `/research`, `/outline`) and "NEX-<letter>" stage names all mean `<plugin root>/commands/<x>.md`.
-- "Use the `<name>` skill" (`humanizer-id`, `humanizer-en`, `antislop-copy`, `product-upsell`, `wa-cta-standard`) → read `<plugin root>/skills/<name>/SKILL.md` and follow it, with its `references/` files when it points to them.
+- "Use the `<name>` skill" (`humanizer-id`, `humanizer-en`, `antislop-copy`, `authority-voice`, `product-upsell`, `wa-cta-standard`) → read `<plugin root>/skills/<name>/SKILL.md` and follow it, with its `references/` files when it points to them.
 - `${CLAUDE_PLUGIN_ROOT}` = plugin root. Ignore the `allowed-tools` frontmatter line.
 
 ## 3. Tool translation

@@ -1,6 +1,6 @@
 # NEXUS Content Pipeline
 
-General-purpose Claude Code plugin for SEO/GEO article research, drafting, conversion, and Google Docs export. It has no default brand, client, domain, WordPress site, contact, product, or brand palette: every run works for the client you name.
+General-purpose Claude Code plugin for SEO/GEO article research, drafting, conversion, and Google Docs export. It has no default brand, client, domain, WordPress site, contact, product, or brand palette: every run works for the client you name. The plugin is brand-neutral: brand-specific behaviour — voice, first-person claims, offers, CTA, compliance — comes only from the client context attached to the run (`clients/<client>/` and its context profile). With no client attached, the pipeline writes in neutral mode: third person, no first-person brand claims, nothing invented or borrowed.
 
 > **Personal use.** NEXUS Automation is built for its author's own content work. The code is public and MIT licensed, but it is not a supported product: there are no releases on a schedule, no support, and the pipeline changes whenever the author's workflow does.
 
@@ -57,16 +57,16 @@ content-workspace/
 ## Pipeline
 
 ```text
-/research → /improve → /geo → /outline → /firstdraft → /finaldraft → /constructive-self-criticize → /convert → /export-gdoc
+/research → /improve → /intake → /geo → /outline → /firstdraft → /finaldraft → /constructive-self-criticize → /convert → /export-gdoc
 ```
 
 `/humanize` also works standalone.
 
 `/research` gives every article a unique project code, `NXS-YYMMDD-XXXX` (for example `NXS-261014-7QF3`). Each stage saves its output to that project's own folder, `nexus-output/<CODE>_<slug>/` (`01-research.md` to `05-firstdraft.md`, then `latest.md`), and `nexus-output/PROJECTS.md` lists every project with its status. A new session never overwrites another article's files, and the pipeline can resume after the conversation is compacted or restarted.
 
-**Clients.** `/research` asks for the client and profile, writes `<project>/client.txt`, and copies the profile to `<project>/context-profile.json` (a client without profiles works from `facts.md` alone); every writing stage reads them, and `facts.md` wins over the profile. `/queue` takes both from the sheet. Prices and rate-card data in a profile never go into an article.
+**Clients.** `/research` asks for the client and profile, writes `<project>/client.txt`, and copies the profile to `<project>/context-profile.json` (a client without profiles works from `facts.md` alone); every writing stage reads them, and `facts.md` wins over the profile. `/queue` takes both from the sheet. Brand-specific output requires this attached client context; a run with no client attached stays neutral. Prices and rate-card data in a profile never go into an article.
 
-`/research` also validates the keyword with Semrush and Ubersuggest when those connectors are available. `/outline` collects 3–6 verified external sources, `/firstdraft` cites them inline, and `/finaldraft` writes a 16:9 feature image prompt to `feature-image-prompt.md`.
+`/research` also validates the keyword with Semrush and Ubersuggest when those connectors are available. `/outline` collects verified external sources only for the claim types that need them and marks each `attribute` or `link`; `/firstdraft` links sources on the relevant phrase and names a source in the sentence only for specific numbers, study findings, regulations, and health or financial claims (at most 3 per article, 5 for YMYL — the `authority-voice` skill); `/finaldraft` writes a 16:9 feature image prompt to `feature-image-prompt.md`.
 
 ### `/setup` — NEX-S
 
@@ -83,6 +83,10 @@ Captures the live Google results page in a browser (Claude in Chrome or the buil
 ### `/improve` — NEX-I
 
 Identifies search intent, semantic gaps, SQEG/SQRG requirements, and E-E-A-T improvements grounded in NEX-R findings.
+
+### `/intake` — NEX-E
+
+Collects what the brand itself knows about the topic before the outline: what every top result already says (kept short), the questions only someone doing the work can answer, the answers already in `clients/<client>/expertise.md` or `facts.md`, and at most 7 short questions for the client for the rest. The ask is one batch, once, upfront — to the client or to whoever handed the article to NEXUS — so human input makes the article original and E-E-A-T-strong without burdening the requester; no later stage asks again. Answers are saved to `00-intake.md` with IDs, and lasting ones go to `expertise.md`. Later stages write these in the brand's own voice; `scripts/authority-check.py` and the `authority-voice` skill keep the article from turning into a list of what other sites say. In the queue, a row with nothing from the client stops at `bahan` with the questions in the notes, unless the client's `facts.md` says `Bahan wajib: tidak`.
 
 ### `/geo` — NEX-G
 

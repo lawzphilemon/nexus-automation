@@ -11,13 +11,14 @@ allowed-tools: Read, Write, Edit
 
 **Project:** `<project>` is `nexus-output/<CODE>_<slug>/`, where `<CODE>` (`NXS-YYMMDD-XXXX`) is the project code from /research. Use the code from this conversation or given as an argument; if there is none, show `nexus-output/PROJECTS.md` and ask which project. Read and write this project's files only, never the `nexus-output/` root, so parallel sessions never overwrite each other. After saving, update this project's Status in `PROJECTS.md`. **Client context:** if `<project>/client.txt` names a client, read `clients/<client>/facts.md` and `<project>/context-profile.json` (when the project has one) before writing. Follow the profile's brand voice. `facts.md` wins when the two conflict, and its Defaults answer any input the user has not given. Claim nothing that the user, `facts.md`, or the profile does not support, and never put prices or rate-card data from the profile into the article.
 
-**Source:** `<project>/latest.md`, else `<project>/05-firstdraft.md`. An `.md` path given as an argument or text pasted in chat also works, without a project. Read the outline header (`FAQ delivery`, `CTAs`, `Voice`), `02-improve.md`, `03-geo.md`, and `06a-antislop.md` when they exist; they are the yardstick. A line the antislop gate left as FAIL or WARN is a finding here too, unless the article has changed since.
+**Source:** `<project>/latest.md`, else `<project>/05-firstdraft.md`. An `.md` path given as an argument or text pasted in chat also works, without a project. Read the outline header (`FAQ delivery`, `CTAs`, `Voice`), `00-intake.md`, `clients/<client>/expertise.md`, `02-improve.md`, `03-geo.md`, `06a-antislop.md`, and `06b-authority.md` when they exist; they are the yardstick. A line the antislop gate left as FAIL or WARN is a finding here too, unless the article has changed since.
 
-## Step 1 — Read it three times, as three people
+## Step 1 — Read it four times, as four people
 
 1. **The target reader** (from the NEX-I intent): Is the question in the H1 answered early and fully? Where would they get lost, bored, or doubt the text? Who is speaking to them, and is that consistent from start to finish?
 2. **The brand owner:** Does the article speak in the confirmed `Voice` (in `brand` voice, the brand is "we"/"kami" and never described from outside)? Does it claim services, results, numbers, clients, or credentials the brand has not confirmed? Is anything off-brand, off-scope, or a price the brand does not publish?
-3. **A senior editor (SEO/GEO):** Do numbers, names, dates, and terms contradict each other between sections, the FAQ, the SEO pack, and the schema? Is any stat unsourced or stale? Does each H2 open with an answer that stands alone? Is anything repeated, padded, or missing compared with the NEX-G fan-out?
+3. **The brand's own expert** (the person who does this work every day): Would they recognise this as their knowledge, or as a summary of other websites? Where does the article quote a third party, or tell the reader to ask someone else, on something the brand knows better? Which sentences report what sources say instead of saying what is true and what we recommend? Is there a clear stance? Does the bulk of the article go to what everyone already says? Is any first-person claim not backed by an intake or expertise ID? Is a safety caveat repeated where once is enough?
+4. **A senior editor (SEO/GEO):** Do numbers, names, dates, and terms contradict each other between sections, the FAQ, the SEO pack, and the schema? Is any stat unsourced or stale? Does each H2 open with an answer that stands alone? Is anything repeated, padded, or missing compared with the NEX-G fan-out?
 
 ## Step 2 — Report
 
@@ -46,6 +47,6 @@ End: "Critique applied to [file]. Run /convert or /export-gdoc next."
 
 ## Rules
 
-- No new facts, numbers, sources, or claims in fixes. Use only what is already in the article or the project files; if a fix needs evidence that is missing, the fix is to remove or soften the claim, or to ask the user.
+- No new facts, numbers, sources, or claims in fixes. Use only what is already in the article or the project files, including `00-intake.md` and `expertise.md` items with their IDs. If a fix needs evidence that is missing: a `number`, `health`, or `contested` claim is removed; a borrowed or attributed piece of common knowledge is restated plainly in the brand's voice; a question only the client can answer goes to the user as an intake question. Softening a sentence into a hedge is not a fix.
 - Do not restructure the GEO layout (Direct Answer Block, FAQ, Definition Boxes) or change the primary keyword placement unless that is the finding.
 - Never use em dashes in the article.

@@ -4,12 +4,12 @@ import re
 
 root = pathlib.Path(__file__).resolve().parent.parent
 skills = {p.parent.name for p in (root / "skills").glob("*/SKILL.md")}
-for name in ("humanizer-id", "humanizer-en", "antislop-copy"):
+for name in ("humanizer-id", "humanizer-en", "antislop-copy", "authority-voice"):
     assert name in skills, f"missing skill {name}"
 
 named = set()
 for p in list((root / "commands").glob("*.md")) + [root / "skills" / "nexus-hermes" / "SKILL.md"]:
-    named |= set(re.findall(r"`((?:humanizer-(?:id|en)|antislop-copy|product-upsell|wa-cta-standard))`", p.read_text(encoding="utf-8")))
+    named |= set(re.findall(r"`((?:humanizer-(?:id|en)|antislop-copy|authority-voice|product-upsell|wa-cta-standard))`", p.read_text(encoding="utf-8")))
 assert not named - skills, f"commands name skills that do not exist: {named - skills}"
 
 for rel in ("humanizer-id/references/upstream-skill.md", "humanizer-id/references/id-ai-tells.md",

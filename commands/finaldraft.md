@@ -38,6 +38,17 @@ allowed-tools: Read, Write
 - [ ] `brand`: the brand speaks as "we"/"kami" throughout, including the FAQ, and no sentence describes the brand from outside ("[Brand]'s service page lists…", "[Brand] runs…")?
 - [ ] `third-party`: the brand is named in the third person, with the disclosure if there is one?
 
+**Authority compliance** (the `authority-voice` skill)
+- [ ] `python "${CLAUDE_PLUGIN_ROOT}/scripts/authority-check.py" <draft>` (add `--ymyl` when `facts.md` says `Atribusi: ymyl`) prints no FAIL line? Fix every FAIL; read every WARN line.
+- [ ] Every first-person claim traces to an `own` item ID in the outline? Remove any that does not.
+- [ ] At least half of the H2 sections carry an `own` item when the intake had any, and the stance line is in the article?
+- [ ] The consensus is covered briefly, not as the bulk of the article?
+- [ ] No sentence borrows a third party's practice for something the brand does itself, and no sentence sends the reader to the seller, producer, or manufacturer when that is the brand?
+- [ ] Safety limits appear once, firmly, where they apply?
+- [ ] With no client context attached, the draft is neutral third-person with no first-person brand claims?
+- [ ] FAQ answers and the FAQPage schema follow the same rules (they are what AI answers quote)?
+Save the script output and the ID check to `<project>/06b-authority.md`.
+
 **Format compliance**
 - [ ] No list item starts with a bold label (`1. **Label.** text`, `- **Label** text`) and no bold caption line such as `**Perlu jika:**`? Remove the bold, keep the list. Exceptions: the bold term in a Definition Box, and the bold questions of the FAQ metabox.
 - [ ] Bold appears only on a technical term at its first use?

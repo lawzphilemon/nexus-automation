@@ -19,6 +19,10 @@ Dipakai untuk input yang tidak diberikan user atau baris sheet.
 - Label tombol: {{CTA_LABEL}}
 <!-- Saran teks tombol saja. Kontak CTA tidak punya default: lihat bagian Kontak untuk CTA. -->
 - Penulis: {{AUTHOR}}
+- Atribusi: standar
+<!-- standar = paling banyak 3 sumber disebut di dalam kalimat per artikel. ymyl = paling banyak 5, untuk klien kesehatan, keuangan, asuransi, atau hukum; artikelnya memakai baris reviewer kalau bagian Tim menyebut reviewer ahli. Sumber lain tetap ditautkan di frasa yang relevan. -->
+- Bahan wajib: ya
+<!-- ya = di queue, artikel tanpa satu pun bahan dari klien (expertise.md, kolom Bahan first-hand) berhenti di status bahan dengan daftar pertanyaan. tidak = tetap jalan, dengan catatan bahwa artikel belum memuat pengalaman klien. -->
 - Kategori blog: {{BLOG_CATEGORY}}
 - Artikel ID menautkan halaman bahasa Indonesia, artikel EN menautkan halaman bahasa Inggris.
 
@@ -66,6 +70,10 @@ Link komersial dan CTA diarahkan ke layanan ini, urut dari prioritas tertinggi. 
 ## Tidak boleh
 
 - TODO: misalnya harga, janji hasil, nama klien tanpa izin, menjelekkan kompetitor tertentu, data internal.
+
+## Pengalaman dan keahlian sendiri
+
+- Ada di `expertise.md` di folder ini (praktik, takaran, kesalahan pelanggan, sikap, kasus, data sendiri). Artikel menulisnya dengan suara brand, tanpa "menurut".
 
 ## Studi kasus dan bukti yang boleh dipakai
 

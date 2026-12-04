@@ -20,7 +20,7 @@ In order of strength:
 2. **Explanation**: the brand explains why and how in its own words, including common knowledge, without attribution.
 3. **External proof**: primary sources for specific numbers, study findings, regulations, standards, and health or financial claims.
 
-An article needs 1 and 2 to exist. 3 backs them up; it never replaces them.
+An article needs 1 and 2 to exist. 3 backs them up; it never replaces them. When no client context is attached to the run, there is no 1: the article runs in neutral mode — third person, no first-person claims, nothing invented or borrowed — and the delivery says so, because a visible gap beats a well-cited empty article.
 
 ## 2. How to treat each kind of claim
 

@@ -4,9 +4,9 @@ Dibaca /intake, /outline, /firstdraft, dan /constructive-self-criticize. Isinya 
 
 Terakhir diperbarui: {{DATE}}
 
-<!-- Contoh baris:
-- E-1 (2026-12-04, Ummu Nada) Takaran kami: 50 gram bibit kefir untuk 1 liter susu.
-- E-2 (2026-12-04, Ummu Nada) Fermentasi 24 jam; makin lama fermentasi, laktosa makin berkurang.
+<!-- Contoh baris (ganti dengan kata-kata klien sendiri; jangan pakai contoh ini sebagai isi):
+- E-1 (tanggal, siapa yang menjawab) Satu praktik dengan angka sendiri: takaran, durasi, atau langkah baku kami.
+- E-2 (tanggal, siapa yang menjawab) Satu pengamatan dari pengalaman: ciri yang kami lihat, kesalahan umum pelanggan, atau sikap kami.
 Aturan klaim di facts.md tetap menang: butir di sini tidak boleh memuat harga, janji hasil, atau klaim kesehatan/keuangan yang dilarang facts.md. -->
 
 ## Cara kerja dan praktik (takaran, waktu, langkah, setelan, standar sendiri)

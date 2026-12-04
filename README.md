@@ -1,6 +1,6 @@
 # NEXUS Content Pipeline
 
-General-purpose Claude Code plugin for SEO/GEO article research, drafting, conversion, and Google Docs export. It has no default brand, client, domain, WordPress site, contact, product, or brand palette: every run works for the client you name.
+General-purpose Claude Code plugin for SEO/GEO article research, drafting, conversion, and Google Docs export. It has no default brand, client, domain, WordPress site, contact, product, or brand palette: every run works for the client you name. The plugin is brand-neutral: brand-specific behaviour — voice, first-person claims, offers, CTA, compliance — comes only from the client context attached to the run (`clients/<client>/` and its context profile). With no client attached, the pipeline writes in neutral mode: third person, no first-person brand claims, nothing invented or borrowed.
 
 > **Personal use.** NEXUS Automation is built for its author's own content work. The code is public and MIT licensed, but it is not a supported product: there are no releases on a schedule, no support, and the pipeline changes whenever the author's workflow does.
 
@@ -64,9 +64,9 @@ content-workspace/
 
 `/research` gives every article a unique project code, `NXS-YYMMDD-XXXX` (for example `NXS-261014-7QF3`). Each stage saves its output to that project's own folder, `nexus-output/<CODE>_<slug>/` (`01-research.md` to `05-firstdraft.md`, then `latest.md`), and `nexus-output/PROJECTS.md` lists every project with its status. A new session never overwrites another article's files, and the pipeline can resume after the conversation is compacted or restarted.
 
-**Clients.** `/research` asks for the client and profile, writes `<project>/client.txt`, and copies the profile to `<project>/context-profile.json` (a client without profiles works from `facts.md` alone); every writing stage reads them, and `facts.md` wins over the profile. `/queue` takes both from the sheet. Prices and rate-card data in a profile never go into an article.
+**Clients.** `/research` asks for the client and profile, writes `<project>/client.txt`, and copies the profile to `<project>/context-profile.json` (a client without profiles works from `facts.md` alone); every writing stage reads them, and `facts.md` wins over the profile. `/queue` takes both from the sheet. Brand-specific output requires this attached client context; a run with no client attached stays neutral. Prices and rate-card data in a profile never go into an article.
 
-`/research` also validates the keyword with Semrush and Ubersuggest when those connectors are available. `/outline` collects 3–6 verified external sources, `/firstdraft` cites them inline, and `/finaldraft` writes a 16:9 feature image prompt to `feature-image-prompt.md`.
+`/research` also validates the keyword with Semrush and Ubersuggest when those connectors are available. `/outline` collects verified external sources only for the claim types that need them and marks each `attribute` or `link`; `/firstdraft` links sources on the relevant phrase and names a source in the sentence only for specific numbers, study findings, regulations, and health or financial claims (at most 3 per article, 5 for YMYL — the `authority-voice` skill); `/finaldraft` writes a 16:9 feature image prompt to `feature-image-prompt.md`.
 
 ### `/setup` — NEX-S
 

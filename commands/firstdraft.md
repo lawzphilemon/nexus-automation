@@ -41,6 +41,7 @@ allowed-tools: Read, Write
 - Never write research-process notes ("sources differ", "the sources we read", "berbeda-beda antar sumber", "sumber yang kami baca", "kami belum menemukan data"). Where sources differ, take the brand's position or give a range without discussing the sources.
 - Never borrow a third party's experience for a question the brand can answer, and never send the reader to "ask your seller" when the brand is the seller.
 - Never invent experience. No intake or expertise ID means no first-person claim on that point.
+- Brand voice comes from attached client context, never from the plugin. With no client attached (`client.txt` → `facts.md`, `expertise.md`, or profile), write in a neutral third-person voice, make no first-person claims, and say in one line after delivery that the article ran in neutral mode.
 - Safety limits (pregnancy, children, weak immunity, allergies, medication, "not a substitute for professional advice") go in one firm section where they apply, not in every paragraph.
 
 **Human writing rules (apply before finalizing draft)**

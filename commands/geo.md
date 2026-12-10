@@ -14,7 +14,7 @@ allowed-tools: Read, Write, WebSearch, WebFetch
 
 1. **Collect observed queries first:**
    - PAA questions from NEX-R.
-   - Google autocomplete: WebFetch `https://suggestqueries.google.com/complete/search?client=firefox&hl=[language code]&q=[seed keyword]`, plus the seed keyword followed by common modifiers in the target language (for Indonesian: "adalah", "cara", "vs", "harga", "syarat").
+   - Google autocomplete: WebFetch `https://suggestqueries.google.com/complete/search?client=firefox&hl=[language code]&q=[seed keyword]`, plus the seed keyword followed by common modifiers in the target language (for Indonesian: "adalah", "cara", "vs", "contoh", "template", "jasa", "harga", "syarat"). Record each modifier that returns nothing as "no suggestions": an empty probe means the sub-query is not visible in autocomplete, and it is never labelled Autocomplete.
    - Related searches from NEX-R, or visible in WebSearch results if NEX-R has none.
 
    If a source is unavailable, say so and continue with the others.
@@ -28,6 +28,7 @@ allowed-tools: Read, Write, WebSearch, WebFetch
    - **Source:** PAA / Autocomplete / Related search / Inferred.
    - **Intent mix:** follow the dominant and secondary intents from NEX-I. Do not force an intent the SERP does not show; a purely informational keyword may have no transactional sub-queries.
    - **Language:** write sub-queries the way the target market actually searches, including common mixed-language phrasing, not literal translations.
+   - **Priority view:** after the table, list up to 3 sub-queries as "Write first" (observed, with the largest coverage gap against the top results) and the rest as "Cover in passing". One line per item: the sub-query and the outline section that answers it. Do not add intents the NEX-I result does not support.
 
 GEO Play options: Direct Answer Block / FAQ Section / Step-by-step List / Comparison Table / Definition Box / Stat Block / Covers in Outline
 

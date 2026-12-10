@@ -61,3 +61,18 @@ code, out = run('Resources are assigned according to demand. According to WHO, a
                 'According to BPOM, c. According to NIH, d.\n', '--ymyl')
 assert 'PASS attribution: 4 named (limit 5)' in out, out
 print('ok')
+
+# P2: naming a brand or the brand's own judgement is not a named attribution.
+code, out = run('ChatGPT menyebut nama Anda di jawaban. Menurut penilaian awal kami, situs ini lambat. '
+                'Menurut laporan klien, omzet naik. Menurut Google, ini penting.\n')
+assert 'PASS attribution: 1 named' in out, out
+
+# P3: tone warns on heavy hedging or no stance line, never fails.
+hedgy = 'Ini mungkin berhasil, bisa jadi tidak, biasanya tergantung kasus dan cenderung berubah.\n'
+code, out = run(hedgy)
+assert code == 0, out
+assert 'WARN tone:' in out and '0 stance lines' in out, out
+firm = 'Kami sarankan audit teknis dulu sebelum menulis konten baru. ' * 40 + 'Hasilnya mungkin terlihat dalam 3 bulan.\n'
+code, out = run(firm)
+assert 'PASS tone:' in out, out
+print('ok p2 p3')

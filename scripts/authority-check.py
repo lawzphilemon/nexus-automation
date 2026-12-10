@@ -13,6 +13,8 @@ Checks (rules in skills/authority-voice/SKILL.md):
   weasel       vague crowd attribution ("experts say"); FAIL at 1 or more
   borrowed     a third party's practice or sending the reader elsewhere; WARN
   experience   first-person expertise markers; WARN at 0
+  tone         hedge words per 1,000 words and stance lines ("kami sarankan");
+               WARN above 5 hedges per 1,000 words or at 0 stance lines
 
 It counts words; it does not judge. A reviewer still reads each first-person
 claim against its intake or expertise ID.
@@ -22,8 +24,11 @@ import re
 import sys
 
 ATTRIBUTION = [
-    r"\bmenurut\s+(?!kami\b|saya\b|pengalaman\s+kami\b|catatan\s+kami\b|data\s+kami\b)\S+",
-    r"\b(?:menyebut(?:kan)?|mengutip|dikutip|melaporkan|dilaporkan)\b",
+    # "menurut" plus a named source; the brand's own judgement or reports are not attributions.
+    r"\bmenurut\s+(?!kami\b|saya\b|(?:pengalaman|catatan|data|penilaian|perkiraan|hitungan|pengamatan|laporan|uji)\s+(?:awal\s+)?(?:kami|saya|tim|klien|pelanggan|nasabah|internal|awal)\b)\S+",
+    # "menyebut" as citing a source, not "menyebut nama/merek Anda" (naming something).
+    r"\bmenyebut(?:kan)?\b(?!\s+(?:nama|merek|merk|brand|kata|istilah|produk|perusahaan|situs)\b)",
+    r"\b(?:mengutip|dikutip|melaporkan|dilaporkan)\b",
     r"\b(?:penelitian|studi|riset|kajian|survei)\s+(?:di|dalam|dari|oleh|menunjukkan|menemukan|membuktikan)\b",
     r"\baccording\s+to\s+(?!our\b|us\b|we\b|(?:demand|needs?|plan|schedule|size|budget|usage|load|type)\b)\S+",
     r"\b(?:a|the|one)\s+(?:study|survey|report|review|trial)\s+(?:by|from|in|published|found|shows|showed|reports)\b",
@@ -57,6 +62,17 @@ BORROWED = [
     r"\bikuti\s+anjuran\s+penjual\b",
     r"\b(?:ask|check\s+with)\s+your\s+(?:seller|supplier|manufacturer|distributor)\b",
 ]
+HEDGE = [
+    r"\bmungkin\b", r"\bbisa\s+jadi\b", r"\bbisa\s+saja\b", r"\bcenderung\b", r"\bbiasanya\b",
+    r"\btergantung\b", r"\bberpotensi\b", r"\bkemungkinan\b",
+    r"\bmight\b", r"\bperhaps\b", r"\bpossibly\b", r"\btends?\s+to\b", r"\bit\s+depends\b",
+]
+STANCE = [
+    r"\bkami\s+(?:sarankan|menyarankan|rekomendasikan|merekomendasikan)\b",
+    r"\bsaran\s+kami\b", r"\brekomendasi\s+kami\b", r"\bpilihan\s+kami\b",
+    r"\bwe\s+recommend\b", r"\bour\s+(?:advice|recommendation|pick)\b",
+]
+HEDGE_LIMIT = 5  # per 1,000 words; recent production drafts sit at 0.9 to 2.2
 EXPERIENCE = [
     r"\bkami\s+(?:pakai|gunakan|memakai|menggunakan|sarankan|menyarankan|rekomendasikan|merekomendasikan|biasa|selalu|sering|uji|menguji|temukan|menemukan|lihat|melihat|tangani|menangani|produksi|memproduksi|racik|fermentasi|kirim|pasang|memasang)\b",
     r"\bdi\s+(?:produksi|dapur|gudang|lapangan|bengkel|klinik|proyek)\s+kami\b",
@@ -107,6 +123,11 @@ def hits(lines, patterns):
     return found
 
 
+def count_all(lines, patterns):
+    """Every match, not one per sentence: hedging piles up inside sentences."""
+    return sum(len(re.findall(p, line, re.IGNORECASE)) for _, line in lines for p in patterns)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("file")
@@ -129,6 +150,13 @@ def main(argv=None):
     results.append(("borrowed", "WARN" if bor else "PASS", f"{len(bor)} borrowed-experience phrases", bor))
     exp = hits(lines, EXPERIENCE)
     results.append(("experience", "PASS" if exp else "WARN", f"{len(exp)} first-person expertise markers", []))
+    words = sum(len(re.findall(r"\w+", line)) for _, line in lines)
+    hedges = count_all(lines, HEDGE)
+    rate = hedges * 1000 / words if words else 0.0
+    stance = hits(lines, STANCE)
+    tone_ok = rate <= HEDGE_LIMIT and stance
+    results.append(("tone", "PASS" if tone_ok else "WARN",
+                    f"{rate:.1f} hedges per 1,000 words (limit {HEDGE_LIMIT}), {len(stance)} stance lines", []))
 
     failed = False
     for name, status, summary, found in results:
